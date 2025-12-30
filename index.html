@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список дел</title>
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        ul { list-style: none; padding: 0; margin: 20px 0; }
+        li { padding: 10px; margin: 2px 0; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+        .gray { background-color: #e9ecef; }
+        .white { background-color: white; }
+        .new { background-color: #a8e6cf; transition: background-color 2s; }
+    </style>
+</head>
+<body>
+    <h1 id="title">Мой список дел</h1>
+    <ul id="todoList">
+        <li>Купить продукты</li>
+        <li>Подготовить отчет</li>
+        <li>Записаться к врачу</li>
+        <li>Оплатить счета</li>
+        <li>Прочитать книгу</li>
+    </ul>
+    <button id="applyBtn">Применить изменения</button>
+    <button id="resetBtn">Сбросить</button>
+    <p id="status">Нажмите кнопку для применения изменений</p>
+
+    <script>
+        $(function() {
+            const originalTitle = $("#title").text();
+            let originalItems = $("#todoList").html();
+            
+            $("#applyBtn").click(function() {
+                // 1. Изменить заголовок
+                $("#title").text("Обновленный список дел с jQuery");
+                
+                // 2. Раскрасить четные/нечетные элементы
+                $("#todoList li").each(function(i) {
+                    $(this).toggleClass("gray", (i + 1) % 2 === 0).toggleClass("white", (i + 1) % 2 !== 0);
+                });
+                
+                // 3. Добавить новый пункт
+                if (!$("#todoList li:contains('Изучить jQuery')").length) {
+                    $("<li>").text("Изучить jQuery").addClass("new").appendTo("#todoList");
+                }
+                
+                $("#status").text("Изменения применены!");
+            });
+            
+            $("#resetBtn").click(function() {
+                $("#title").text(originalTitle);
+                $("#todoList").html(originalItems);
+                $("#status").text("Изменения сброшены");
+            });
+        });
+    </script>
+</body>
+</html>
